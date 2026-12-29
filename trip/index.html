@@ -23,9 +23,9 @@ try{A=JSON.parse(txt(await open('0',{cache:'no-cache'})))}catch(e){if(e.name==='
 store.s(ks);const hash='#k='+ks;if(location.hash!==hash)history.replaceState(null,'',hash);
 const url={},blob=p=>url[p]||(url[p]=open(A.files[p]).then(b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'}))).catch(e=>{delete url[p];throw e}));
 window.TRIP={hash,json:async p=>{if(!A.files[p])throw Error('404');return JSON.parse(txt(await open(A.files[p])))}};
-const fill=i=>{const p=i.dataset.e;if(!p)return;i.removeAttribute('data-e');blob(p).then(u=>i.src=u).catch(()=>{i.dataset.e=p;setTimeout(()=>io.observe(i),4000)})};
+const fill=i=>{const p=i.dataset.e;if(!p)return;i.removeAttribute('data-e');blob(p).then(u=>i.localName==='image'?i.setAttribute('href',u):i.src=u).catch(()=>{i.dataset.e=p;setTimeout(()=>io.observe(i),4000)})};
 const io=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fill(e.target)}}),{rootMargin:'500px'});
-const see=n=>{if(n.nodeType!==1)return;if(n.matches('img[data-e]'))io.observe(n);n.querySelectorAll('img[data-e]').forEach(i=>io.observe(i))};
+const see=n=>{if(n.nodeType!==1)return;if(n.matches('img[data-e]'))io.observe(n);n.querySelectorAll('img[data-e]').forEach(i=>io.observe(i));if(n.matches('image[data-e]'))fill(n);n.querySelectorAll('image[data-e]').forEach(fill)};
 new MutationObserver(L=>L.forEach(m=>m.addedNodes.forEach(see))).observe(document.documentElement,{childList:true,subtree:true});
 $('s0').textContent=A.css;document.body.innerHTML=A.body;const s=document.createElement('script');s.textContent=A.js;document.body.append(s);
 })();
